@@ -381,3 +381,10 @@ commit = "bf2950b623f579b410e87ea1c95d4adfdcd53510"
 commits = ["0cae393b54cbea61532b28a84c4a72f9c31f0d25", "c6da7d5fed8cc4f58e6b8047d536a2304aa87da9", "bf2950b623f579b410e87ea1c95d4adfdcd53510"]
 why = "M1 Macs (T8103) with the PMP driver: after one PMP failure every later deep sleep failed late and the Mac stayed awake with the lid closed; an unhealthy PMP now refuses deep sleep before the freeze, so the sleep is an s2idle one"
 note = "the last three commits of #7921 (open, rtb-1); its first two are in this carry already; host test hunks of the last one adapted; drops at the sync that brings them in"
+
+[[carry]]
+pr = "aurora-silicon/linux#6634"
+commit = "0a737df29a505ed36a47bad8ac50f3fbe8811c23"
+commits = ["0a737df29a505ed36a47bad8ac50f3fbe8811c23"]
+why = "M1 Max (T6001: J314c, J316c, J375c, J375d): dcpext1's power was taken in s2idle with its firmware running, so a USB-C display on it failed to come back after every s2idle wake until a restart; dcpext1's PMP entry is kept on through s2idle, as on T6000"
+note = "95b72183f7e9, merged on main with #6634; drops at the sync that brings it in"
