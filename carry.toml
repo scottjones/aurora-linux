@@ -388,3 +388,10 @@ commit = "0a737df29a505ed36a47bad8ac50f3fbe8811c23"
 commits = ["0a737df29a505ed36a47bad8ac50f3fbe8811c23"]
 why = "M1 Max (T6001: J314c, J316c, J375c, J375d): dcpext1's power was taken in s2idle with its firmware running, so a USB-C display on it failed to come back after every s2idle wake until a restart; dcpext1's PMP entry is kept on through s2idle, as on T6000"
 note = "95b72183f7e9, merged on main with #6634; drops at the sync that brings it in"
+
+[[carry]]
+ours = "t600x-display-deep-veto"
+commit = "d8f25042cc3baaf9d91eb57a7bd8b15f287707f2"
+commits = ["d8f25042cc3baaf9d91eb57a7bd8b15f287707f2"]
+why = "14- and 16-inch M1 Pro and M1 Max (J314s, J316s, J314c, J316c): a deep sleep asked for while a display is attached is an s2idle one. aurora-silicon/linux#6206 stops and restarts the external display processors across a deep sleep: with nothing attached both come back on a 14-inch M1 Pro, and on a 14-inch M1 Max a display plugged in afterwards lights, but a deep sleep with a display already attached has not been tried with it"
+note = "ours; folds into the veto when it goes upstream. With aurora-silicon/linux#6206 in the set it covers the attached case, which is untested"
