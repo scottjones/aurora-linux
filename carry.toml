@@ -374,3 +374,10 @@ commit = "adb2b053a8d1c6a56a941e49090575b475063624"
 commits = ["6d6cb1e464fcb6e3daea07c45bdd25bc28955f66", "adb2b053a8d1c6a56a941e49090575b475063624"]
 why = "14- and 16-inch M4 Pro MacBook Pro (J614s, J616s): the keyboard and trackpad could be dead after a deep sleep ended by opening the lid; the keyboard driver finds its place in the receive ring again, and these Macs use the same MTP path as the other M4 laptops"
 note = "0f3550b4687e and add40d021d6a as merged for release/7.3.0-neo; drops at the sync that brings them in"
+
+[[carry]]
+pr = "aurora-silicon/linux#7921"
+commit = "bf2950b623f579b410e87ea1c95d4adfdcd53510"
+commits = ["0cae393b54cbea61532b28a84c4a72f9c31f0d25", "c6da7d5fed8cc4f58e6b8047d536a2304aa87da9", "bf2950b623f579b410e87ea1c95d4adfdcd53510"]
+why = "M1 Macs (T8103) with the PMP driver: after one PMP failure every later deep sleep failed late and the Mac stayed awake with the lid closed; an unhealthy PMP now refuses deep sleep before the freeze, so the sleep is an s2idle one"
+note = "the last three commits of #7921 (open, rtb-1); its first two are in this carry already; host test hunks of the last one adapted; drops at the sync that brings them in"
