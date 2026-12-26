@@ -438,3 +438,12 @@ commit = "f1333c46f4d7949ebad34a07f3817c27d028792a"
 commits = ["f1333c46f4d7949ebad34a07f3817c27d028792a"]
 why = "Every Mac with direct DP-alt USB-C display routes: a display attached at boot could take a display pipeline before the DRM device registered, so the order differed from boot to boot. On 14- and 16-inch M1 Pro and M1 Max such a pipeline was not powered off before a deep sleep, and that sleep could end in a reset. A display now waits for the registration and is routed right after it"
 note = "merged on main as 3ceb57018554, after rtb-1; cherry-picked onto rtb-1 from 35d2b370d609, applies as is; drops at the sync that brings it in"
+
+[[carry]]
+ours = "typec-drm-wait-applied"
+commit = "327cf7278cead2acae7a92273af82f6f9bc13583"
+commits = ["d5ccfae7b28516bb8e5991776b0e65e804725629", "327cf7278cead2acae7a92273af82f6f9bc13583"]
+deps = ["aurora-silicon/linux#6723"]
+why = "Every Mac with direct DP-alt USB-C display routes, with aurora-silicon/linux#6723: a display that waited for the DRM device at boot failed the USB-C port controller's request, so the controller kept its earlier state as invalid and was not told when the display was routed. Until its next successful update, a short HPD pulse reached the display as HPD high only and the link was not trained again, and on M3 and later (SN201202x) a dock leaving DP or changing pins skipped the release that takes the link down before the PHY changes, and a converter's 'display gone and back' was not replayed. The wait now reports success, so the controller keeps the state it sent. A waiting display whose pipeline fails to start is logged"
+upstream = "aurora-silicon/linux main first (fixes 35d2b370d609, #6723); not sent yet"
+note = "ours, not upstream yet; two commits on the #6723 input, the second only adds the failure log; drops when upstream has the fix or an equivalent"
