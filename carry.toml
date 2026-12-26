@@ -367,3 +367,10 @@ commit = "a367e6dea259a71033925823a0f2c0cffaac0cc0"
 commits = ["a367e6dea259a71033925823a0f2c0cffaac0cc0"]
 why = "14- and 16-inch M2 Pro and M2 Max (J414s, J416s, J414c, J416c): the camera is dead after a deep sleep until a restart; the ISP DART's address filter is now written back each time it powers up, as on the M3"
 note = "6484aa51d669, open on main; one device tree property; drops at the sync that brings it in"
+
+[[carry]]
+pr = "aurora-silicon/linux#7901"
+commit = "adb2b053a8d1c6a56a941e49090575b475063624"
+commits = ["6d6cb1e464fcb6e3daea07c45bdd25bc28955f66", "adb2b053a8d1c6a56a941e49090575b475063624"]
+why = "14- and 16-inch M4 Pro MacBook Pro (J614s, J616s): the keyboard and trackpad could be dead after a deep sleep ended by opening the lid; the keyboard driver finds its place in the receive ring again, and these Macs use the same MTP path as the other M4 laptops"
+note = "0f3550b4687e and add40d021d6a as merged for release/7.3.0-neo; drops at the sync that brings them in"
