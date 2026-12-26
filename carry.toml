@@ -360,3 +360,10 @@ commits = ["fa6c404a6009fd1005f6adf0cef3dcbf929c4293"]
 deps = ["t8112-dcpext-deep-veto"]
 why = "Comment only: the display veto's comment said a monitor in standby keeps the route; a USB-C monitor switched off with its button left the port on a J415, and the sleep stayed deep. The comment says so, as the veto's commit message does"
 upstream = "folds into the veto when it goes upstream"
+
+[[carry]]
+pr = "aurora-silicon/linux#8419"
+commit = "a367e6dea259a71033925823a0f2c0cffaac0cc0"
+commits = ["a367e6dea259a71033925823a0f2c0cffaac0cc0"]
+why = "14- and 16-inch M2 Pro and M2 Max (J414s, J416s, J414c, J416c): the camera is dead after a deep sleep until a restart; the ISP DART's address filter is now written back each time it powers up, as on the M3"
+note = "6484aa51d669, open on main; one device tree property; drops at the sync that brings it in"
