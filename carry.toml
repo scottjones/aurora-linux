@@ -409,3 +409,11 @@ commit = "75c6335ed9750ae131adc53a0f512b8387d4e286"
 commits = ["75c6335ed9750ae131adc53a0f512b8387d4e286"]
 why = "Every Mac with a battery: the shutdown #8104 asks for right after an empty-battery wake can be refused while logind finishes the suspend job, and nothing asked again. It now looks again every 10 s and asks again only while the empty flag stays set, the charge reads at most 5% and no charger reads attached"
 note = "ours; unforced, no sleep refusal, the low-voltage path unchanged; a wait that ends with user space still frozen makes no forced request"
+
+[[carry]]
+ours = "j415-charger-deep-veto"
+commit = "a857fd6db87724aaa668e3cc71e039cafd424b6d"
+commits = ["a857fd6db87724aaa668e3cc71e039cafd424b6d"]
+deps = ["j415-deep-13-5"]
+why = "15-inch M2 MacBook Air (J415) on the 13.5 stub: on MagSafe the charger stopped supplying the Mac about 2 s into each deep sleep we tried and its return woke it, with or without SSPS on that port. With apple,charger-lost-in-deep-sleep on the MagSafe controller (13.5 tree only; the 27.2 tree deletes it), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as an attached display does. A charger pulled during that sleep leaves it in s2idle until it ends; one plugged in during a lid-closed deep sleep isn't covered"
+upstream = "aurora-silicon/linux with the J415 results; drops when upstream has an equivalent veto or the drop's cause is fixed"
