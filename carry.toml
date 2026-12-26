@@ -431,3 +431,10 @@ commit = "2a448f9768b7bc019942c14d132255510cf942be"
 commits = ["2a448f9768b7bc019942c14d132255510cf942be"]
 why = "14- and 16-inch M1 Pro and M1 Max (J314s, J316s, J314c, J316c) on firmware 13.5: a deep sleep took the external display processors' power without stopping them, so after any deep sleep, with or without a display, both stayed down until a restart and a display plugged in later stayed dark. They are now stopped for the sleep and started again after it. A deep sleep asked for while a display is attached is still an s2idle one (t600x-display-deep-veto)"
 note = "merged on main as fba2eaf9f12c, after rtb-1; cherry-picked onto aurora-7.3.0-22 without aurora-silicon/linux#2837: the sleep powers the HDMI converter down with gpiod_set_value_cansleep() instead of #2837's helper (said in the commit, with the link wait that therefore still runs at resume), conflicts in dcp.c, dcp_s2r_test.c and sleep-t6000.h resolved as main's merge has them; drops at the sync that brings it in"
+
+[[carry]]
+pr = "aurora-silicon/linux#6723"
+commit = "f1333c46f4d7949ebad34a07f3817c27d028792a"
+commits = ["f1333c46f4d7949ebad34a07f3817c27d028792a"]
+why = "Every Mac with direct DP-alt USB-C display routes: a display attached at boot could take a display pipeline before the DRM device registered, so the order differed from boot to boot. On 14- and 16-inch M1 Pro and M1 Max such a pipeline was not powered off before a deep sleep, and that sleep could end in a reset. A display now waits for the registration and is routed right after it"
+note = "merged on main as 3ceb57018554, after rtb-1; cherry-picked onto rtb-1 from 35d2b370d609, applies as is; drops at the sync that brings it in"
