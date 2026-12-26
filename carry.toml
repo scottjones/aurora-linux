@@ -395,3 +395,17 @@ commit = "d8f25042cc3baaf9d91eb57a7bd8b15f287707f2"
 commits = ["d8f25042cc3baaf9d91eb57a7bd8b15f287707f2"]
 why = "14- and 16-inch M1 Pro and M1 Max (J314s, J316s, J314c, J316c): a deep sleep asked for while a display is attached is an s2idle one. aurora-silicon/linux#6206 stops and restarts the external display processors across a deep sleep: with nothing attached both come back on a 14-inch M1 Pro, and on a 14-inch M1 Max a display plugged in afterwards lights, but a deep sleep with a display already attached has not been tried with it"
 note = "ours; folds into the veto when it goes upstream. With aurora-silicon/linux#6206 in the set it covers the attached case, which is untested"
+
+[[carry]]
+pr = "aurora-silicon/linux#8104"
+commit = "9a7e07ca1b228d654f7a6a6072d5674260dd49d0"
+commits = ["9a7e07ca1b228d654f7a6a6072d5674260dd49d0"]
+why = "Every Mac with a battery: when the battery ran empty during a sleep, the SMC's battery-empty message made orderly_poweroff() fail to start /sbin/poweroff, because user space is frozen, and the power was cut at once with devices still suspended. The message now ends the sleep and the shutdown waits up to 10 s for user space"
+note = "merged to main as 6ec591d47109, after rtb-1; backported to rtb-1 from 59ec01a6c8ed, applies as is; drops at the sync that brings it in"
+
+[[carry]]
+ours = "macsmc-empty-reask"
+commit = "75c6335ed9750ae131adc53a0f512b8387d4e286"
+commits = ["75c6335ed9750ae131adc53a0f512b8387d4e286"]
+why = "Every Mac with a battery: the shutdown #8104 asks for right after an empty-battery wake can be refused while logind finishes the suspend job, and nothing asked again. It now looks again every 10 s and asks again only while the empty flag stays set, the charge reads at most 5% and no charger reads attached"
+note = "ours; unforced, no sleep refusal, the low-voltage path unchanged; a wait that ends with user space still frozen makes no forced request"
