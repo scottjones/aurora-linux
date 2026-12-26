@@ -417,3 +417,10 @@ commits = ["a857fd6db87724aaa668e3cc71e039cafd424b6d"]
 deps = ["j415-deep-13-5"]
 why = "15-inch M2 MacBook Air (J415) on the 13.5 stub: on MagSafe the charger stopped supplying the Mac about 2 s into each deep sleep we tried and its return woke it, with or without SSPS on that port. With apple,charger-lost-in-deep-sleep on the MagSafe controller (13.5 tree only; the 27.2 tree deletes it), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as an attached display does. A charger pulled during that sleep leaves it in s2idle until it ends; one plugged in during a lid-closed deep sleep isn't covered"
 upstream = "aurora-silicon/linux with the J415 results; drops when upstream has an equivalent veto or the drop's cause is fixed"
+
+[[carry]]
+pr = "aurora-silicon/linux#7936"
+commit = "c530c8a9d0d7bbcc591f082a35574346db066faf"
+commits = ["55e9a01df2f09caa6c47f131e8ec3ac042a41126", "c530c8a9d0d7bbcc591f082a35574346db066faf"]
+why = "Every Mac with deep sleep: an M5 Pro that wakes darkly twice in one deep sleep resets some seconds after it sleeps again (shutdown cause 0x2b), as when another Mac on its USB-C cable restarts. One dark wake in a row is allowed instead of 128; the next wake is a full one. On a 15-inch M2 Air whose MagSafe charger is plugged in during a lid-closed deep sleep, that also ends the loop of dark wakes the charger's drop causes after one more, and the next sleep asks the charger veto"
+note = "cc63996951cb and its host-test harness change baff0642af0a, both as merged for release/7.3.0-neo (#7936; #7906 on main), not on rtb-1 eaa4888ea110; cherry-picked as is; drop at the sync that brings them in"
