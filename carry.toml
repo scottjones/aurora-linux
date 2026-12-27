@@ -447,3 +447,11 @@ deps = ["aurora-silicon/linux#6723"]
 why = "Every Mac with direct DP-alt USB-C display routes, with aurora-silicon/linux#6723: a display that waited for the DRM device at boot failed the USB-C port controller's request, so the controller kept its earlier state as invalid and was not told when the display was routed. Until its next successful update, a short HPD pulse reached the display as HPD high only and the link was not trained again, and on M3 and later (SN201202x) a dock leaving DP or changing pins skipped the release that takes the link down before the PHY changes, and a converter's 'display gone and back' was not replayed. The wait now reports success, so the controller keeps the state it sent. A waiting display whose pipeline fails to start is logged"
 upstream = "aurora-silicon/linux main first (fixes 35d2b370d609, #6723); not sent yet"
 note = "ours, not upstream yet; two commits on the #6723 input, the second only adds the failure log; drops when upstream has the fix or an equivalent"
+
+[[carry]]
+ours = "j413-charger-deep-veto"
+commit = "f72fcc8ec0dc11b39764ae3478ade92db15926bf"
+commits = ["f72fcc8ec0dc11b39764ae3478ade92db15926bf"]
+deps = ["j415-charger-deep-veto"]
+why = "13-inch M2 MacBook Air (J413) on the 13.5 stub: it has the same MagSafe port controller and wiring as J415, where a charger on that port stopped supplying the Mac about 2 s into each deep sleep. With apple,charger-lost-in-deep-sleep on its MagSafe controller (13.5 tree only; the 27.2 tree deletes it), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as on J415. No J413 run has shown the drop yet; none has looked for it with a charger on MagSafe"
+upstream = "aurora-silicon/linux with j415-charger-deep-veto; drops when upstream has an equivalent veto or the drop's cause is fixed"
