@@ -462,3 +462,10 @@ commit = "d30c0a61345e306a8e8e05e5dc35f321734d65b7"
 commits = ["8336829cbac1ca2d39d85c34c7c28f4b19468c1e", "01feac47d6ee2bd7bb2ea1ea229866ed07447f17", "123d72bea067939fb0c1259173bd028727ea5a4b", "d98395823232a3914603675e99755fc0787263a8", "8cda54ba0863f21db7aed9289b699c2f96d7e3c4", "d30c0a61345e306a8e8e05e5dc35f321734d65b7"]
 why = "13-inch M2 MacBook Pro (J493): the Touch Bar stayed dark after a deep sleep until a restart (aurora-silicon/linux#4210). Its DT now has the MIPI link's D-PHY test words and wrapper size from the ADT, so the link is set up again at the resume, and apple,dcs-scanout-after-power-loss, so frames go to the panel as DCS memory writes after the power loss. The adp changes act only where the DT sets the new properties; only J493's does. The pipe now takes part in every sleep, light or deep"
 upstream = "aurora-silicon/linux, follow-up to #4210; drops when upstream restores the Touch Bar after a deep sleep"
+
+[[carry]]
+ours = "spihid-s2idle-wake"
+commit = "11d44ad0d51bfe871f30433754154b26ee279f91"
+commits = ["11d44ad0d51bfe871f30433754154b26ee279f91"]
+why = "M1 Macs with an SPI keyboard and trackpad (J293, J313, J314s, J314c, J316s, J316c): a key or a click never woke the Mac from s2idle, because the keyboard's interrupt stayed masked through the sleep after the LED reports sent at the suspend. The driver now sends the LED reports first, waits for the keyboard to stay quiet for 20 ms (at most 10 tries), and if it did, unmasks its wake interrupt for the sleep. A finger resting on the trackpad as the sleep starts keeps it from going quiet, and then that one sleep can't be woken by a key or a click"
+upstream = "aurora-silicon/linux, with the KUnit cases; drops when upstream wakes from s2idle by the SPI keyboard"
