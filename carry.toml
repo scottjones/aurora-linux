@@ -415,7 +415,7 @@ ours = "j415-charger-deep-veto"
 commit = "a857fd6db87724aaa668e3cc71e039cafd424b6d"
 commits = ["a857fd6db87724aaa668e3cc71e039cafd424b6d"]
 deps = ["j415-deep-13-5"]
-why = "15-inch M2 MacBook Air (J415) on the 13.5 stub: on MagSafe the charger stopped supplying the Mac about 2 s into each deep sleep we tried and its return woke it, with or without SSPS on that port. With apple,charger-lost-in-deep-sleep on the MagSafe controller (13.5 tree only; the 27.2 tree deletes it), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as an attached display does. A charger pulled during that sleep leaves it in s2idle until it ends; one plugged in during a lid-closed deep sleep isn't covered"
+why = "15-inch M2 MacBook Air (J415) on the 13.5 stub: on MagSafe the charger stopped supplying the Mac about 2 s into each deep sleep we tried and its return woke it, with or without SSPS on that port. With apple,charger-lost-in-deep-sleep on the MagSafe controller (on 13.5, and on 27.2 with fw27-charger-deep-veto), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as an attached display does. A charger pulled during that sleep leaves it in s2idle until it ends; one plugged in during a lid-closed deep sleep isn't covered"
 upstream = "aurora-silicon/linux with the J415 results; drops when upstream has an equivalent veto or the drop's cause is fixed"
 
 [[carry]]
@@ -453,7 +453,7 @@ ours = "j413-charger-deep-veto"
 commit = "f72fcc8ec0dc11b39764ae3478ade92db15926bf"
 commits = ["f72fcc8ec0dc11b39764ae3478ade92db15926bf"]
 deps = ["j415-charger-deep-veto"]
-why = "13-inch M2 MacBook Air (J413) on the 13.5 stub: it has the same MagSafe port controller and wiring as J415, where a charger on that port stopped supplying the Mac about 2 s into each deep sleep. With apple,charger-lost-in-deep-sleep on its MagSafe controller (13.5 tree only; the 27.2 tree deletes it), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as on J415. No J413 run has shown the drop yet; none has looked for it with a charger on MagSafe"
+why = "13-inch M2 MacBook Air (J413) on the 13.5 stub: it has the same MagSafe port controller and wiring as J415, where a charger on that port stopped supplying the Mac about 2 s into each deep sleep. With apple,charger-lost-in-deep-sleep on its MagSafe controller (on 13.5, and on 27.2 with fw27-charger-deep-veto), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as on J415. No J413 run has shown the drop yet; none has looked for it with a charger on MagSafe"
 upstream = "aurora-silicon/linux with j415-charger-deep-veto; drops when upstream has an equivalent veto or the drop's cause is fixed"
 
 [[carry]]
@@ -477,3 +477,11 @@ commits = ["cbf851b186eb98b1678f33ae8d6ebc483379824b", "1b682d2796e93ed94c3aff59
 deps = ["j413-charger-deep-veto"]
 why = "13- and 15-inch M5 MacBook Air (J813, J815): with the battery full, a charger on the MagSafe port stopped supplying J815 at each deep sleep's entry on 27.2, and its return woke the Mac, as on J415. The binding allows apple,charger-lost-in-deep-sleep on the SN201202x controller, and J813's and J815's MagSafe controller (hpm5) carries it, so a charger supplying the Mac through that port turns the sleep into s2idle before the freeze; on battery it stays deep. No driver change: the SN201202x probe ends in the same cd321x_ready() that registers the veto. hpm5 has no interrupts in this tree and is polled every 500 ms, so a charger plugged in within about one poll interval before the veto is asked isn't seen yet and that sleep is deep. A charger plugged in during a deep sleep isn't covered: with the battery full and the lid closed, the next wake is a full one. J813 is untested; it has J815's port controller and wiring. J704 has that MagSafe port too and is left out until a J704 deep sleep on MagSafe with the battery full has been run"
 upstream = "aurora-silicon/linux with j415-charger-deep-veto; drops when upstream has an equivalent veto or the drop's cause is fixed"
+
+[[carry]]
+ours = "fw27-charger-deep-veto"
+commit = "83a317d78788d61c1ab702642cb4a58def45f995"
+commits = ["83a317d78788d61c1ab702642cb4a58def45f995"]
+deps = ["j415-charger-deep-veto", "j413-charger-deep-veto", "m5-charger-deep-veto"]
+why = "13- and 15-inch M2 MacBook Air (J413, J415) on 27.2: the 27.2 trees no longer delete apple,charger-lost-in-deep-sleep and take it from the 13.5 tree, so a charger supplying the Mac through MagSafe turns a deep sleep on 27.2 into s2idle before the freeze, as on 13.5; on battery it stays deep. No 27.2 run of either Mac had looked for the charger drop with the battery full and a charger on MagSafe, the state in which J815 loses its charger in a deep sleep on 27.2. J815's port controller is an SN201202x, not a CD321x, so that doesn't show the drop on J413 or J415, but nothing shows that 27.2 avoids it there either. Its 7.3 commit is on m5-charger-deep-veto's (both change the charger-veto host test)"
+upstream = "aurora-silicon/linux with j415-charger-deep-veto and j413-charger-deep-veto; drops with them"
