@@ -455,3 +455,10 @@ commits = ["f72fcc8ec0dc11b39764ae3478ade92db15926bf"]
 deps = ["j415-charger-deep-veto"]
 why = "13-inch M2 MacBook Air (J413) on the 13.5 stub: it has the same MagSafe port controller and wiring as J415, where a charger on that port stopped supplying the Mac about 2 s into each deep sleep. With apple,charger-lost-in-deep-sleep on its MagSafe controller (13.5 tree only; the 27.2 tree deletes it), a charger supplying the Mac through that port turns the sleep into s2idle before the freeze, as on J415. No J413 run has shown the drop yet; none has looked for it with a charger on MagSafe"
 upstream = "aurora-silicon/linux with j415-charger-deep-veto; drops when upstream has an equivalent veto or the drop's cause is fixed"
+
+[[carry]]
+ours = "j493-touchbar-deep"
+commit = "d30c0a61345e306a8e8e05e5dc35f321734d65b7"
+commits = ["8336829cbac1ca2d39d85c34c7c28f4b19468c1e", "01feac47d6ee2bd7bb2ea1ea229866ed07447f17", "123d72bea067939fb0c1259173bd028727ea5a4b", "d98395823232a3914603675e99755fc0787263a8", "8cda54ba0863f21db7aed9289b699c2f96d7e3c4", "d30c0a61345e306a8e8e05e5dc35f321734d65b7"]
+why = "13-inch M2 MacBook Pro (J493): the Touch Bar stayed dark after a deep sleep until a restart (aurora-silicon/linux#4210). Its DT now has the MIPI link's D-PHY test words and wrapper size from the ADT, so the link is set up again at the resume, and apple,dcs-scanout-after-power-loss, so frames go to the panel as DCS memory writes after the power loss. The adp changes act only where the DT sets the new properties; only J493's does. The pipe now takes part in every sleep, light or deep"
+upstream = "aurora-silicon/linux, follow-up to #4210; drops when upstream restores the Touch Bar after a deep sleep"
