@@ -1575,8 +1575,8 @@ ASAHI_TESTS = {
     'tipd-charger-veto-tests.py': [([], PASS)]
         + mutations('--mutation', ('role-ignored', 'connection-ignored', 'never-vetoes',
                                    'drvdata-unchecked', 'property-ignored', 'not-registered',
-                                   'dt-missing', 'fw27-kept', 'j413-dt-missing',
-                                   'j413-fw27-kept', 'j815-dt-missing', 'j813-dt-missing',
+                                   'dt-missing', 'fw27-dropped', 'j413-dt-missing',
+                                   'j413-fw27-dropped', 'j815-dt-missing', 'j813-dt-missing',
                                    'sn-binding-missing', 'sn-ready-dropped'), []),
     'sleep-s2idle-fallback-tests.py': [([], PASS)]
         + mutations('--mutation', ('drop-fallback', 'drop-no-platform',
