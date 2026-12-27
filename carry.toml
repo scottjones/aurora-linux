@@ -469,3 +469,11 @@ commit = "11d44ad0d51bfe871f30433754154b26ee279f91"
 commits = ["11d44ad0d51bfe871f30433754154b26ee279f91"]
 why = "M1 Macs with an SPI keyboard and trackpad (J293, J313, J314s, J314c, J316s, J316c): a key or a click never woke the Mac from s2idle, because the keyboard's interrupt stayed masked through the sleep after the LED reports sent at the suspend. The driver now sends the LED reports first, waits for the keyboard to stay quiet for 20 ms (at most 10 tries), and if it did, unmasks its wake interrupt for the sleep. A finger resting on the trackpad as the sleep starts keeps it from going quiet, and then that one sleep can't be woken by a key or a click"
 upstream = "aurora-silicon/linux, with the KUnit cases; drops when upstream wakes from s2idle by the SPI keyboard"
+
+[[carry]]
+ours = "m5-charger-deep-veto"
+commit = "1b682d2796e93ed94c3aff59dc1fd3371e1282be"
+commits = ["cbf851b186eb98b1678f33ae8d6ebc483379824b", "1b682d2796e93ed94c3aff59dc1fd3371e1282be"]
+deps = ["j413-charger-deep-veto"]
+why = "13- and 15-inch M5 MacBook Air (J813, J815): with the battery full, a charger on the MagSafe port stopped supplying J815 at each deep sleep's entry on 27.2, and its return woke the Mac, as on J415. The binding allows apple,charger-lost-in-deep-sleep on the SN201202x controller, and J813's and J815's MagSafe controller (hpm5) carries it, so a charger supplying the Mac through that port turns the sleep into s2idle before the freeze; on battery it stays deep. No driver change: the SN201202x probe ends in the same cd321x_ready() that registers the veto. hpm5 has no interrupts in this tree and is polled every 500 ms, so a charger plugged in within about one poll interval before the veto is asked isn't seen yet and that sleep is deep. A charger plugged in during a deep sleep isn't covered: with the battery full and the lid closed, the next wake is a full one. J813 is untested; it has J815's port controller and wiring. J704 has that MagSafe port too and is left out until a J704 deep sleep on MagSafe with the battery full has been run"
+upstream = "aurora-silicon/linux with j415-charger-deep-veto; drops when upstream has an equivalent veto or the drop's cause is fixed"
