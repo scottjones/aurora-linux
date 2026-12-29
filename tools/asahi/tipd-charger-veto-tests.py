@@ -24,6 +24,7 @@ J413 = "arch/arm64/boot/dts/apple/t8112-j413.dts"
 J413_FW27 = "arch/arm64/boot/dts/apple/t8112-j413-fw27.dts"
 J813 = "arch/arm64/boot/dts/apple/t8142-j813.dts"
 J815 = "arch/arm64/boot/dts/apple/t8142-j815.dts"
+J314C = "arch/arm64/boot/dts/apple/t6001-j314c.dts"
 SN_BINDING = "Documentation/devicetree/bindings/usb/apple,sn201202x.yaml"
 # The SN201202x variant's ops up to its ready hook (the CD321x variant has the same hook).
 SN_READY = ("\t.tps_struct_size = sizeof(struct sn201202x),\n\t.apple_pd_contract = true,\n"
@@ -63,6 +64,8 @@ MUTATIONS = {
     # The M5 Airs' MagSafe port (an SN201202x, hpm5) doesn't carry the property.
     "j815-dt-missing": (J815, "\t" + PROPERTY + ";\n", ""),
     "j813-dt-missing": (J813, "\t" + PROPERTY + ";\n", ""),
+    # The 14-inch M1 Max's MagSafe port (a CD321x, hpm5) doesn't carry the property.
+    "j314c-dt-missing": (J314C, "\t" + PROPERTY + ";\n", ""),
     # The SN201202x binding doesn't allow it, so those trees fail the schema check.
     "sn-binding-missing": (SN_BINDING, "  " + PROPERTY + ":\n", "  apple,charger-lost-in-deep-sleep-x:\n"),
     # The SN201202x probe no longer reaches cd321x_ready(), which registers the veto.
@@ -76,7 +79,7 @@ args = parser.parse_args()
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 root = Path(__file__).resolve().parents[2]
 files = {name: (root / name).read_text()
-         for name in (APPLE, J415, J415_FW27, J413, J413_FW27, J813, J815, SN_BINDING)}
+         for name in (APPLE, J415, J415_FW27, J413, J413_FW27, J813, J815, J314C, SN_BINDING)}
 if args.mutation:
     path, old, new = MUTATIONS[args.mutation]
     assert files[path].count(old) == 1, args.mutation
@@ -84,6 +87,7 @@ if args.mutation:
 apple, j415, j415_fw27 = files[APPLE], files[J415], files[J415_FW27]
 j413, j413_fw27 = files[J413], files[J413_FW27]
 j813, j815, sn_binding = files[J813], files[J815], files[SN_BINDING]
+j314c = files[J314C]
 
 failed = False
 
@@ -123,6 +127,11 @@ for name, tree in (("J813", j813), ("J815", j815)):
     hpm5_m5 = re.search(r"^&hpm5 \{(.*?)^\};", tree, re.S | re.M)
     check(hpm5_m5 and re.search(r"^\s*" + re.escape(PROPERTY) + ";", hpm5_m5[1], re.M),
           name + "'s MagSafe port lacks " + PROPERTY)
+# J314c: its MagSafe port is a CD321x on i2c (hpm5), set up in t600x-j314-j316.dtsi; the board's
+# own tree adds the property.
+hpm5_j314c = re.search(r"^&hpm5 \{(.*?)^\};", j314c, re.S | re.M)
+check(hpm5_j314c and re.search(r"^\s*" + re.escape(PROPERTY) + ";", hpm5_j314c[1], re.M),
+      "J314c's MagSafe port lacks " + PROPERTY)
 
 actual = "".join(function(apple, name) for name in (
     "tipd_charger_attached", "cd321x_deep_sleep_loses_charger", "cd321x_deep_veto_register",

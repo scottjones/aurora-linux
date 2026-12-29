@@ -1580,7 +1580,7 @@ ASAHI_TESTS = {
                                    'drvdata-unchecked', 'property-ignored', 'not-registered',
                                    'dt-missing', 'fw27-dropped', 'j413-dt-missing',
                                    'j413-fw27-dropped', 'j815-dt-missing', 'j813-dt-missing',
-                                   'sn-binding-missing', 'sn-ready-dropped'), []),
+                                   'sn-binding-missing', 'sn-ready-dropped', 'j314c-dt-missing'), []),
     'sleep-s2idle-fallback-tests.py': [([], PASS)]
         + mutations('--mutation', ('drop-fallback', 'drop-no-platform',
                                    'fallback-any-error', 'drop-precheck-priority'), []),
